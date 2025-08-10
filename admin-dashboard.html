@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Frontend</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <div class="admin-container">
+         Sidebar 
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="admin-logo">
+                    <i class="fas fa-code"></i>
+                    <span>Frontend Admin</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="#dashboard" class="nav-link" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#materials" class="nav-link" data-section="materials">
+                            <i class="fas fa-folder"></i>
+                            <span>Materials</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#upload" class="nav-link" data-section="upload">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#users" class="nav-link" data-section="users">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+        
+         Main Content 
+        <main class="admin-main">
+             Header 
+            <header class="admin-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                
+                <div class="header-right">
+                    <div class="admin-profile">
+                        <div class="profile-info">
+                            <span class="admin-name" id="adminName">Admin User</span>
+                            <span class="admin-role">Administrator</span>
+                        </div>
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+             Dashboard Content 
+            <div class="admin-content">
+                 Dashboard Section 
+                <section id="dashboard-section" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalMaterials">0</h3>
+                                <p>Total Materials</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalDownloads">0</h3>
+                                <p>Total Downloads</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="activeUsers">0</h3>
+                                <p>Active Users</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="growthRate">+12%</h3>
+                                <p>Growth Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-charts">
+                        <div class="chart-card">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list" id="recentActivity">
+                                 Activity items will be populated by JavaScript 
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                 Materials Section 
+                <section id="materials-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Materials Management</h2>
+                        <button class="btn-primary" onclick="showSection('upload')">
+                            <i class="fas fa-plus"></i>
+                            Add New Material
+                        </button>
+                    </div>
+                    
+                    <div class="materials-filters">
+                        <div class="filter-group">
+                            <select id="categoryFilter" onchange="filterMaterials()">
+                                <option value="">All Categories</option>
+                                <option value="html">HTML</option>
+                                <option value="css">CSS</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="react">React</option>
+                                <option value="ui-ux">UI/UX</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <select id="typeFilter" onchange="filterMaterials()">
+                                <option value="">All Types</option>
+                                <option value="pdf">PDF</option>
+                                <option value="video">Video</option>
+                                <option value="image">Image</option>
+                                <option value="gif">GIF</option>
+                            </select>
+                        </div>
+                        
+                        <div class="search-group">
+                            <input type="text" id="materialSearch" placeholder="Search materials..." onkeyup="searchMaterials()">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="materials-grid" id="materialsGrid">
+                         Materials will be populated by JavaScript 
+                    </div>
+                </section>
+                
+                 Upload Section 
+                <section id="upload-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Upload New Material</h2>
+                    </div>
+                    
+                    <div class="upload-container">
+                        <form class="upload-form" id="uploadForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="materialTitle">Title *</label>
+                                    <input type="text" id="materialTitle" name="title" required placeholder="Enter material title">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="materialCategory">Category *</label>
+                                    <select id="materialCategory" name="category" required>
+                                        <option value="">Select Category</option>
+                                        <option value="html">HTML</option>
+                                        <option value="css">CSS</option>
+                                        <option value="javascript">JavaScript</option>
+                                        <option value="react">React</option>
+                                        <option value="ui-ux">UI/UX</option>
+                                        <option value="responsive">Responsive Design</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="materialDescription">Description</label>
+                                <textarea id="materialDescription" name="description" rows="4" placeholder="Enter material description"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="materialTags">Tags</label>
+                                <input type="text" id="materialTags" name="tags" placeholder="Enter tags separated by commas">
+                            </div>
+                            
+                            <div class="file-upload-section">
+                                <label>Upload Files *</label>
+                                <div class="file-drop-zone" id="fileDropZone">
+                                    <div class="drop-zone-content">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <h3>Drag & Drop Files Here</h3>
+                                        <p>or click to browse</p>
+                                        <p class="file-types">Supported: PDF, Images (JPG, PNG, GIF), Videos (MP4, WebM)</p>
+                                    </div>
+                                    <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.gif,.mp4,.webm">
+                                </div>
+                                
+                                <div class="file-preview" id="filePreview">
+                                     File previews will be shown here 
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="resetUploadForm()">
+                                    <i class="fas fa-times"></i>
+                                    Cancel
+                                </button>
+                                <button type="submit" class="btn-primary" id="uploadBtn">
+                                    <i class="fas fa-upload"></i>
+                                    Upload Material
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+                
+                 Users Section 
+                <section id="users-section" class="content-section">
+                    <div class="section-header">
+                        <h2>User Management</h2>
+                    </div>
+                    
+                    <div class="users-table-container">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Follow Status</th>
+                                    <th>Materials Unlocked</th>
+                                    <th>Last Active</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                 User data will be populated by JavaScript 
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                 Settings Section 
+                <section id="settings-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Settings</h2>
+                    </div>
+                    
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>Social Media Links</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label for="instagramLink">Instagram URL</label>
+                                    <input type="url" id="instagramLink" value="https://www.instagram.com/codewithtanvir_">
+                                </div>
+                                <div class="form-group">
+                                    <label for="telegramLink">Telegram URL</label>
+                                    <input type="url" id="telegramLink" value="https://t.me/CodewithTanvir">
+                                </div>
+                                <div class="form-group">
+                                    <label for="youtubeLink">YouTube URL</label>
+                                    <input type="url" id="youtubeLink" value="https://www.youtube.com/@Official_Code_with_Tanvir">
+                                </div>
+                                <button type="submit" class="btn-primary">Update Links</button>
+                            </form>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3>Security Settings</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword">
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm Password</label>
+                                    <input type="password" id="confirmPassword">
+                                </div>
+                                <button type="submit" class="btn-primary">Change Password</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
